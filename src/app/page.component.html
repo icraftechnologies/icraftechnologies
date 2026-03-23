@@ -1,0 +1,250 @@
+@if (isHome()) {
+  <section class="hero-carousel" aria-label="Hero slides">
+    <div class="hero-track">
+      @for (slide of slides; track slide.title) {
+        <article class="hero-slide" [style.background-image]="'linear-gradient(90deg, rgba(7, 30, 48, 0.82), rgba(7, 30, 48, 0.28)), url(' + slide.image + ')'">
+          <div class="hero-content">
+            <p class="hero-kicker">Icraf Technologies</p>
+            <h1>
+              {{ slide.title }}
+              @if (slide.accent) {
+                <span>{{ slide.accent }}</span>
+              }
+            </h1>
+            <p class="hero-description">{{ slide.description }}</p>
+            <div class="hero-actions">
+              <a class="button primary" [routerLink]="slide.primaryPath">{{ slide.primaryLabel }}</a>
+              @if (slide.secondaryLabel && slide.secondaryPath) {
+                <a class="button secondary" [routerLink]="slide.secondaryPath">{{ slide.secondaryLabel }}</a>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="intro-band">
+    @for (card of introCards; track card.title) {
+      <article class="intro-card" [class.yellow]="card.tone === 'yellow'" [class.green]="card.tone === 'green'" [class.orange]="card.tone === 'orange'">
+        <h2>{{ card.title }}</h2>
+        <p>{{ card.text }}</p>
+      </article>
+    }
+  </section>
+
+  <section class="about-section">
+    <div class="section-copy">
+      <p class="section-label">Welcome to Icraf Technologies</p>
+      <h2>Flexible learning arrangements built around practical technology training</h2>
+      <p>
+        In the ever-growing competitive field of technology, technical skill acquisition beyond curriculum is a necessity for every individual to step in confidently.
+      </p>
+      <p>
+        Icraf Technologies was introduced as an initiative of Icraf Innovations Private Limited, serving aspirants through certified courses, workshops, internships,
+        and project-oriented guidance.
+      </p>
+      <a class="read-more" routerLink="/about">Read More About Us</a>
+    </div>
+
+    <aside class="highlight-panel">
+      <h3>Highlights</h3>
+      @for (highlight of highlights; track highlight) {
+        <article class="highlight-item">
+          <div class="highlight-number">{{ $index + 1 }}</div>
+          <p>{{ highlight }}</p>
+        </article>
+      }
+    </aside>
+  </section>
+
+  <section class="detail-section">
+    <div class="section-heading compact left">
+      <p class="section-label">About Icraf</p>
+      <h2>Our Mission, Motivation and Values</h2>
+    </div>
+
+    <div class="detail-grid home-foundation-grid">
+      @for (card of aboutCards; track card.title) {
+        <article class="detail-card">
+          <div class="detail-card-image">
+            <img [src]="card.image" [alt]="card.title" />
+          </div>
+          <div class="detail-card-copy">
+            <h3>{{ card.title }}</h3>
+            <p class="card-text">{{ card.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="activities-section">
+    <div class="section-heading">
+      <p class="section-label">Our Popular Activities</p>
+      <h2>It&apos;s all to do with the training</h2>
+      <p>
+        Through delivering high quality training in different areas we try to improve the skills of students to strive in this competitive world.
+      </p>
+    </div>
+
+    <div class="service-grid">
+      @for (service of services; track service.title) {
+        <article class="service-card">
+          <div class="service-header" [class.green]="service.tone === 'green'" [class.yellow]="service.tone === 'yellow'" [class.orange]="service.tone === 'orange'">
+            <span class="service-icon">{{ service.icon }}</span>
+            <h3>{{ service.title }}</h3>
+          </div>
+          <p>{{ service.text }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="video-section">
+    <div class="section-heading compact">
+      <p class="section-label">Video Gallery</p>
+      <h2>Project demos from Icraf Technologies</h2>
+    </div>
+
+    <div class="video-grid">
+      @for (video of videos; track video.title) {
+        <article class="video-card">
+          <a class="video-image" [href]="video.href" target="_blank" rel="noopener">
+            <img [src]="video.image" [alt]="video.title" />
+            <span class="play-badge">Play</span>
+          </a>
+          <div class="video-copy">
+            <h3>{{ video.title }}</h3>
+            <p>{{ video.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="gallery-section">
+    <div class="section-heading compact">
+      <p class="section-label">Our Work Gallery</p>
+      <h2>Snapshots from Icraf Technologies</h2>
+    </div>
+
+    <div class="gallery-grid">
+      @for (image of galleryImages; track image) {
+        <figure class="gallery-card">
+          <img [src]="image" alt="Icraf Technologies gallery image" />
+        </figure>
+      }
+    </div>
+  </section>
+} @else if (page(); as currentPage) {
+  <section class="page-hero" [style.background-image]="'linear-gradient(90deg, rgba(7, 30, 48, 0.86), rgba(7, 30, 48, 0.44)), url(' + currentPage.heroImage + ')'">
+    <div class="page-copy">
+      <p class="section-label">{{ currentPage.eyebrow }}</p>
+      <h1>{{ currentPage.title }}</h1>
+      <p class="page-intro">{{ currentPage.intro }}</p>
+      <a class="button primary" routerLink="/contact">Contact Us Today</a>
+    </div>
+  </section>
+
+  @if (childPages().length) {
+    <section class="related-section section-priority">
+      <div class="section-heading compact left">
+        <p class="section-label">Sub Pages</p>
+        <h2>All pages under {{ currentPage.title }}</h2>
+      </div>
+
+      <div class="related-grid">
+        @for (link of childPages(); track link.path) {
+          <a class="related-card featured" [routerLink]="link.path">
+            <span>Sub Page</span>
+            <strong>{{ link.label }}</strong>
+          </a>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="content-grid">
+    <article class="content-panel">
+      <h2>Overview</h2>
+      @for (paragraph of currentPage.paragraphs; track paragraph) {
+        <p>{{ paragraph }}</p>
+      }
+      @if (currentPage.note) {
+        <p class="page-note">{{ currentPage.note }}</p>
+      }
+    </article>
+
+    @if (currentPage.highlights?.length) {
+      <aside class="content-panel accent">
+        <h2>{{ currentPage.highlightsTitle || 'Highlights' }}</h2>
+        @for (item of currentPage.highlights; track item) {
+          <article class="stack-item">
+            <p>{{ item }}</p>
+          </article>
+        }
+      </aside>
+    }
+  </section>
+
+  @if (currentPage.cards?.length) {
+    <section class="detail-section">
+      <div class="section-heading compact left">
+        <p class="section-label">Programs</p>
+        <h2>{{ currentPage.cardsTitle || 'What You Will Find Here' }}</h2>
+      </div>
+
+      <div class="detail-grid">
+        @for (card of currentPage.cards; track card.title) {
+          <article class="detail-card">
+            <div class="detail-card-image">
+              <img [src]="card.image" [alt]="card.title" />
+            </div>
+            <div class="detail-card-copy">
+              <h3>{{ card.title }}</h3>
+              @if (card.meta) {
+                <p class="card-meta">{{ card.meta }}</p>
+              }
+              <p class="card-text">{{ card.text }}</p>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  @if (currentPage.secondaryItems?.length) {
+    <section class="benefits-section">
+      <div class="section-heading compact left">
+        <p class="section-label">Further Details</p>
+        <h2>{{ currentPage.secondaryTitle || 'Key Takeaways' }}</h2>
+      </div>
+
+      <div class="benefit-list">
+        @for (item of currentPage.secondaryItems; track item) {
+          <article class="benefit-item">
+            <span>{{ $index + 1 }}</span>
+            <p>{{ item }}</p>
+          </article>
+        }
+      </div>
+    </section>
+  }
+
+  <section class="related-section">
+    <div class="section-heading compact left">
+      <p class="section-label">Related Pages</p>
+      <h2>Keep exploring</h2>
+    </div>
+
+    <div class="related-grid">
+      @for (link of relatedLinks(); track link.path) {
+        <a class="related-card" [routerLink]="link.path">
+          <span>Explore</span>
+          <strong>{{ link.label }}</strong>
+        </a>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,162 @@
+<a class="back-to-top" routerLink="/" fragment="top" aria-label="Back to top">Top</a>
+
+<div class="site-shell" id="top">
+  <header class="top-strip">
+    <div class="brand-lockup">
+      <img src="assets/logo/logo_i.png" alt="Icraf Technologies logo" />
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-item">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M6.6 4.8h3l1.3 3.2-1.7 1.5a14.7 14.7 0 0 0 5.3 5.3l1.5-1.7 3.2 1.3v3A1.9 1.9 0 0 1 17.3 20 15.3 15.3 0 0 1 4 6.7c0-1 .8-1.9 1.9-1.9Z" />
+          </svg>
+        </span>
+        <div class="contact-copy">
+          <strong>(+91) 7012215838</strong>
+          <span>icraftechnologies@gmail.com</span>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="M12 20.5c3.6-4 5.4-7.1 5.4-9.6a5.4 5.4 0 1 0-10.8 0c0 2.5 1.8 5.6 5.4 9.6Z" />
+            <circle cx="12" cy="10.9" r="2.1" />
+          </svg>
+        </span>
+        <div class="contact-copy">
+          <strong>VCP Building</strong>
+          <span>Kanjiramkulam, Trivandrum</span>
+          <a class="contact-map-link" href="https://maps.app.goo.gl/k2DQu4krAAMBq61r9" target="_blank" rel="noopener">View on map</a>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <span class="contact-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false">
+            <circle cx="12" cy="12" r="7.5" />
+            <path d="M12 8.4v4.2l3 2" />
+          </svg>
+        </span>
+        <div class="contact-copy">
+          <strong>09:00 AM - 05:00 PM</strong>
+          <span>Monday to Saturday</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="main-nav">
+    <div class="nav-links">
+      @for (item of navigation; track item.path) {
+        <div class="nav-item">
+          <div class="nav-link-row">
+            <a
+              [routerLink]="item.path"
+              routerLinkActive="active-link"
+              [routerLinkActiveOptions]="{ exact: !item.children?.length }"
+              [class.has-children]="item.children?.length"
+              (click)="closeMenu()"
+            >
+              {{ item.label }}
+            </a>
+
+            @if (item.children?.length) {
+              <button type="button" class="nav-toggle" [class.open]="openMenu() === item.path" (click)="toggleMenu(item.path)" [attr.aria-label]="'Toggle ' + item.label + ' menu'">
+                <span></span>
+              </button>
+            }
+          </div>
+
+          @if (item.children?.length) {
+            <div class="nav-menu" [class.open]="openMenu() === item.path">
+              @for (child of item.children; track child.path) {
+                <a [routerLink]="child.path" routerLinkActive="active-link" (click)="closeMenu()">{{ child.label }}</a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
+  </nav>
+
+  <router-outlet />
+
+  <section class="subscribe-strip">
+    <div>
+      <p class="section-label">Subscribe Today</p>
+      <h2>For getting innovative and interesting feeds from us</h2>
+    </div>
+
+    <form class="subscribe-form">
+      <input type="email" placeholder="Your Email Address" />
+      <button type="button">Subscribe</button>
+    </form>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <div>
+        <p class="section-label">Get in Touch</p>
+        <h2>We are always here to help you</h2>
+      </div>
+
+      <div class="footer-cta">
+        <h3>Get Appointment</h3>
+        <p>9:00 AM - 5:00 PM</p>
+      </div>
+
+      <div class="footer-cta green">
+        <h3>Contact Us Today</h3>
+        <p>(+91) 7012215838</p>
+      </div>
+    </div>
+
+    <div class="footer-main">
+      <section class="footer-brand">
+        <img src="assets/logo/logo_i.png" alt="Icraf Technologies logo" />
+        <p>
+          An initiative of ICRAF INNOVATIONS PRIVATE LIMITED, serving aspirants for achieving their goals by providing flexible learning arrangements.
+        </p>
+        <div class="social-row">
+          <a href="https://www.facebook.com/icraftechnologies/" target="_blank" rel="noopener">Facebook</a>
+          <a href="https://www.youtube.com/@icraftechnologies" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.instagram.com/icraftechnologies/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </section>
+
+      <section>
+        <h3>Short Links</h3>
+        <ul>
+          @for (link of quickLinks; track link.path) {
+            <li><a [routerLink]="link.path">{{ link.label }}</a></li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h3>Field Of Study</h3>
+        <ul>
+          @for (field of studyFields; track field) {
+            <li>{{ field }}</li>
+          }
+        </ul>
+      </section>
+
+      <section>
+        <h3>Contact Us</h3>
+        <ul class="contact-list">
+          <li><strong>Phone:</strong> +91 7012215838</li>
+          <li><strong>Email:</strong> icraftechnologies@gmail.com</li>
+          <li><strong>Address:</strong> VCP Building, Kanjiramkulam, Trivandrum</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="copyright-row">
+      <p>&copy; 2018 Icraf Innovations</p>
+    </div>
+  </footer>
+</div>
